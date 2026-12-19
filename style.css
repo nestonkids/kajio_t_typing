@@ -177,3 +177,20 @@ body.lastSpurt #timeText { color: #ff6b6b; animation: pulse 0.5s infinite; displ
 /* ===== クリア表示 ===== */
 .resultClear { font-size: 24px; font-weight: bold; color: #b9c6e6; }
 .resultClear.cleared { font-size: 34px; color: #81e07a; animation: pulse 0.8s infinite; }
+
+/* ===== キーボードをさらに大きく・キーのすき間を広く ===== */
+@media (pointer: coarse), (max-width: 700px) {
+  .screen { padding-left: 6px; padding-right: 6px; }
+  #keyboard { gap: 14px; padding-bottom: 14px; }
+  .keyRow { gap: 8px; }
+  .key {
+    min-height: clamp(64px, 11dvh, 100px);
+    font-size: clamp(28px, 7vw, 42px);
+    border-radius: 12px;
+  }
+}
+@media (pointer: coarse) and (max-height: 480px) {
+  #keyboard { gap: 8px; padding-bottom: 6px; }
+  .keyRow { gap: 6px; }
+  .key { min-height: 46px; font-size: 22px; }
+}

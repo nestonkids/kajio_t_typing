@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ローマ字タイピングゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- スタート画面:むずかしさを選ぶ -->
+    <section id="startScreen" class="screen">
+      <h1>ローマ字<br>タイピング</h1>
+      <p class="lead">むずかしさを えらんでね</p>
+      <p class="howto">ひらがなの ことばを ローマ字で うとう!<br>きいろい キーを おすと いいよ。</p>
+      <div class="levelButtons">
+        <button class="levelButton" data-level="easy">かんたん<small>みじかい ことば / じかん たっぷり</small></button>
+        <button class="levelButton" data-level="normal">ふつう<small>ふつうの ながさ</small></button>
+        <button class="levelButton" data-level="hard">むずかしい<small>ながい ことば / じかん ぎりぎり</small></button>
+      </div>
+      <p class="best" id="bestScores"></p>
+    </section>
+
+    <!-- ゲーム画面 -->
+    <section id="gameScreen" class="screen hidden">
+      <div class="status">
+        <div>スコア <b id="scoreText">0</b></div>
+        <div>コンボ <b id="comboText">0</b></div>
+        <div>のこり <b id="timeText">60</b>びょう</div>
+      </div>
+      <div class="wordTimerBox"><div id="wordTimerBar"></div></div>
+
+      <div id="wordArea">
+        <div id="wordJapanese"></div>
+        <div id="wordRomaji"></div>
+      </div>
+
+      <!-- 画面上のキーボード(タップで入力できる) -->
+      <div id="keyboard"></div>
+    </section>
+
+    <!-- けっか画面 -->
+    <section id="resultScreen" class="screen hidden">
+      <h2>けっか</h2>
+      <div class="resultRank" id="resultRank"></div>
+      <p>スコア <b id="resultScore"></b></p>
+      <p>うてた もじ <b id="resultTyped"></b> / ミス <b id="resultMiss"></b></p>
+      <p>さいだいコンボ <b id="resultCombo"></b></p>
+      <p id="resultNew" class="newRecord"></p>
+      <div class="levelButtons">
+        <button id="retryButton" class="levelButton">もういちど</button>
+        <button id="menuButton" class="levelButton">むずかしさを えらびなおす</button>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

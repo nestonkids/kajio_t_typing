@@ -1,42 +1,52 @@
 // ===== むずかしさごとの設定 =====
-// totalTime: ゲーム全体の秒数 / wordTime: 1つの言葉にかけられる秒数 / words: [日本語, ローマ字]
+// totalTime: ゲーム全体の秒数 / wordTime: 1つの言葉にかけられる秒数 / words: ひらがなの言葉(ローマ字は自動で作る)
 const LEVELS = {
   easy: {
     name: "かんたん",
     totalTime: 60,
+    clearScore: 700,    // このスコアをこえるとクリア
     wordTime: 20,
     words: [
-      ["ねこ", "neko"], ["いぬ", "inu"], ["うみ", "umi"], ["そら", "sora"],
-      ["やま", "yama"], ["はな", "hana"], ["とり", "tori"], ["さかな", "sakana"],
-      ["りんご", "ringo"], ["みかん", "mikan"], ["くるま", "kuruma"], ["つき", "tsuki"],
-      ["ほし", "hoshi"], ["かさ", "kasa"], ["たこ", "tako"], ["いえ", "ie"],
-      ["あめ", "ame"], ["かわ", "kawa"], ["もち", "mochi"], ["ぱん", "pan"]
+      "ねこ", "いぬ", "うみ", "そら", "やま", "はな", "とり", "さかな", "りんご", "みかん",
+      "くるま", "つき", "ほし", "かさ", "たこ", "いえ", "あめ", "かわ", "もち", "ぱん",
+      "ひと", "くち", "めだか", "うさぎ", "きつね", "たぬき", "くま", "さる", "ぞう", "ぶた",
+      "うし", "うま", "ひつじ", "りす", "かえる", "かめ", "へび", "あひる", "ひよこ", "すし",
+      "かに", "えび", "たまご", "みず", "ゆき", "くも", "かぜ", "にじ", "もり", "いし",
+      "はし", "くつ", "ほん", "つくえ", "いす", "とけい", "てがみ", "ごはん", "おにぎり", "ぼうし",
+      "めがね", "ぶどう", "もも", "なし", "かき", "いちご", "みそ", "のり", "ぞうり", "ふね"
     ]
   },
   normal: {
     name: "ふつう",
     totalTime: 60,
+    clearScore: 900,
     wordTime: 14,
     words: [
-      ["さくら", "sakura"], ["たまご", "tamago"], ["すいか", "suika"], ["ひこうき", "hikouki"],
-      ["でんしゃ", "densha"], ["がっこう", "gakkou"], ["ともだち", "tomodachi"], ["うちゅう", "uchuu"],
-      ["かみなり", "kaminari"], ["にんじん", "ninjin"], ["ちきゅう", "chikyuu"], ["はなび", "hanabi"],
-      ["おんがく", "ongaku"], ["ひるごはん", "hirugohan"], ["ぼうけん", "bouken"], ["ゆうやけ", "yuuyake"],
-      ["どうぶつ", "doubutsu"], ["こうえん", "kouen"], ["たいよう", "taiyou"], ["えんぴつ", "enpitsu"]
+      "さくら", "たまご", "すいか", "ひこうき", "でんしゃ", "がっこう", "ともだち", "うちゅう",
+      "かみなり", "にんじん", "ちきゅう", "はなび", "おんがく", "ひるごはん", "ぼうけん", "ゆうやけ",
+      "どうぶつ", "こうえん", "たいよう", "えんぴつ", "ひまわり", "ちょうちょ", "きゅうり", "なっとう",
+      "はみがき", "くじら", "いるか", "ふじさん", "まくら", "せんたく", "おべんとう", "たんじょうび",
+      "ゆうえんち", "どうろ", "こうばん", "ほうき", "ざぶとん", "ふうせん", "ぬいぐるみ", "しゃしん",
+      "せんせい", "ともだち", "ひみつ", "たからもの", "おもちゃ", "おかし", "ちょうちん", "てんぷら",
+      "ぎゅうにゅう", "ふとん", "みかづき", "おおかみ", "らいおん", "ぺんぎん", "こあら", "ぱんだ",
+      "ほたる", "とんぼ", "せみ", "あじさい", "こいのぼり", "おまつり", "しんごう", "えほん",
+      "うどん", "おすし", "さんま", "すいえい", "うんどう", "りょこう", "かいだん", "ひなまつり"
     ]
   },
   hard: {
     name: "むずかしい",
     totalTime: 60,
+    clearScore: 1100,
     wordTime: 11,
     words: [
-      ["しんかんせん", "shinkansen"], ["たこやき", "takoyaki"], ["ばすけ", "basuke"],
-      ["ちょうちょ", "choucho"], ["きょうりゅう", "kyouryuu"], ["しゅくだい", "shukudai"],
-      ["じてんしゃ", "jitensha"], ["おりがみ", "origami"], ["かぶとむし", "kabutomushi"],
-      ["じゃんけん", "janken"], ["ふるさと", "furusato"], ["とうきょう", "toukyou"],
-      ["みらい", "mirai"], ["にじのはし", "nijinohashi"], ["ほしぞら", "hoshizora"],
-      ["さんすう", "sansuu"], ["ひなんくんれん", "hinankunren"],
-      ["たいいく", "taiiku"], ["ゆめのせかい", "yumenosekai"], ["ちゅうがっこう", "chuugakkou"]
+      "しんかんせん", "たこやき", "きょうりゅう", "しゅくだい", "じてんしゃ", "おりがみ", "かぶとむし", "じゃんけん",
+      "ふるさと", "ちゅうがっこう", "にじのはし", "ひなんくんれん", "ゆめのせかい", "ばすけ", "とうきょう", "ほしぞら",
+      "さんすう", "たいいく", "みらい", "ちょうちょ", "うんどうかい", "ゆうびんきょく", "しょうぼうしゃ", "きゅうきゅうしゃ",
+      "ほうれんそう", "じどうはんばいき", "おおきなかぶ", "ありがとうございます", "おはようございます", "いただきます", "ごちそうさま", "はっぴょうかい",
+      "たのしいえんそく", "なつやすみ", "ふゆやすみ", "かんじのれんしゅう", "りかのじっけん", "ずがこうさく", "おんがくかい", "としょかん",
+      "こくごのじゅぎょう", "さんすうのもんだい", "しゃかいけんがく", "ゆうしょうおめでとう", "ぎゅうにゅうびん", "きしゃぽっぽ", "ちきゅうぎ", "うちゅうひこうし",
+      "ひゃくてんまんてん", "じゅうたい", "ぎんがてつどう", "しゅうがくりょこう", "ぼうさいずきん", "きゅうしょくとうばん", "はやくちことば", "なぞなぞ",
+      "せいかつかがくしゅう", "どうぶつえん", "すいぞくかん", "かがくはくぶつかん", "じゃがいも", "ちゃわんむし", "しゃくとりむし", "ひゃっかじてん"
     ]
   }
 };
@@ -47,6 +57,7 @@ const gameScreen = document.getElementById("gameScreen");
 const resultScreen = document.getElementById("resultScreen");
 const scoreText = document.getElementById("scoreText");
 const comboText = document.getElementById("comboText");
+const goalText = document.getElementById("goalText");
 const timeText = document.getElementById("timeText");
 const wordTimerBar = document.getElementById("wordTimerBar");
 const wordArea = document.getElementById("wordArea");
@@ -61,6 +72,7 @@ let timeLeft, wordTimeLeft;
 let currentWord;
 let wordUnits, unitIndex, typedInUnit, doneText; // 打ち方の候補・いま何文字目か・打った文字
 let lastWordIndex;
+let alreadyCleared = false; // このゲームで、もうクリアしたか
 let timerId = null;
 let playing = false;
 
@@ -93,7 +105,8 @@ function loadBest(levelKey) {
 }
 function showBestScores() {
   const lines = Object.keys(LEVELS).map(function (key) {
-    return LEVELS[key].name + ": " + loadBest(key) + "てん";
+    const star = localStorage.getItem("typing_clear_" + key) ? " ⭐クリア" : "";
+    return LEVELS[key].name + ": " + loadBest(key) + "てん" + star;
   });
   document.getElementById("bestScores").innerHTML = "ベストスコア<br>" + lines.join("<br>");
 }
@@ -104,6 +117,7 @@ function startGame(levelKey) {
   score = 0; combo = 0; maxCombo = 0; typedCount = 0; missCount = 0;
   timeLeft = LEVELS[levelKey].totalTime;
   lastWordIndex = -1;
+  alreadyCleared = false;
   playing = true;
 
   startScreen.classList.add("hidden");
@@ -129,13 +143,13 @@ function nextWord() {
 
   currentWord = words[index];
   // ひらがなを「1文字ずつの打ち方の候補」に分ける(例: も→[mo], ち→[chi, ti])
-  wordUnits = kanaToUnits(currentWord[0]);
+  wordUnits = kanaToUnits(currentWord);
   unitIndex = 0;
   typedInUnit = "";
   doneText = "";
   missedInThisWord = false;
   wordTimeLeft = LEVELS[currentLevelKey].wordTime;
-  wordJapanese.textContent = currentWord[0];
+  wordJapanese.textContent = currentWord;
   drawWord();
 }
 
@@ -275,6 +289,7 @@ function handleKey(letter) {
     playSound(520 + Math.min(combo, 30) * 20, 0.08);
     spawnParticles(feverRate === 2 ? 10 : 5);
     checkComboEvent();
+    checkClear();
     if (unitIndex >= wordUnits.length) {
       // 言葉を打ちきったらボーナス+じかんボーナス
       score += doneText.length * 5 * feverRate;
@@ -297,6 +312,9 @@ function handleKey(letter) {
     missedInThisWord = true;
     combo = 0;
     playSound(150, 0.15, "sawtooth");
+    // まちがえると じかんがへる
+    timeLeft -= MISS_PENALTY;
+    showPopup("ミス! -" + MISS_PENALTY + "びょう", "#ff6b6b");
     wordArea.classList.remove("miss");
     void wordArea.offsetWidth; // アニメーションをやりなおすため
     wordArea.classList.add("miss");
@@ -307,6 +325,7 @@ function handleKey(letter) {
 // ===== もりあがり要素 =====
 const FEVER_COMBO = 15;   // このコンボ数でフィーバー(点が2ばい)
 const TIME_BONUS = 1;     // 言葉を打ちきるともらえる秒数
+const MISS_PENALTY = 2;   // まちがえたときにへる秒数
 let missedInThisWord = false;
 let audioContext = null;
 
@@ -386,9 +405,10 @@ function tick() {
   timeLeft -= 0.1;
   wordTimeLeft -= 0.1;
 
-  // 1つの言葉の制限時間が切れたら、ミス扱いで次へ
+  // 1つの言葉の制限時間が切れたら、ミス扱い(じかんもへる)で次へ
   if (wordTimeLeft <= 0) {
     missCount++;
+    timeLeft -= MISS_PENALTY;
     combo = 0;
     nextWord();
   }
@@ -403,6 +423,7 @@ function tick() {
 // ===== スコアなどの表示を更新 =====
 function updateStatus() {
   scoreText.textContent = score;
+  goalText.textContent = LEVELS[currentLevelKey].clearScore;
   comboText.textContent = combo;
   timeText.textContent = Math.ceil(timeLeft);
   updateEffects();
@@ -423,12 +444,23 @@ function endGame() {
   if (isNewRecord) localStorage.setItem("typing_best_" + currentLevelKey, score);
 
   // スコアに応じたランク(むずかしさで基準を変える)
-  const border = { easy: 1000, normal: 1200, hard: 1400 }[currentLevelKey];
+  const border = { easy: 1400, normal: 1800, hard: 2200 }[currentLevelKey];
   let rank = "🌱 がんばろう";
   if (score >= border) rank = "👑 てんさい!";
   else if (score >= border * 0.7) rank = "⭐ すごい!";
   else if (score >= border * 0.4) rank = "😊 いいね!";
 
+  // クリア判定(もくひょうスコアに届いたらクリア)
+  const target = LEVELS[currentLevelKey].clearScore;
+  const resultClear = document.getElementById("resultClear");
+  if (score >= target) {
+    localStorage.setItem("typing_clear_" + currentLevelKey, "1");
+    resultClear.textContent = "🎉 ステージクリア!";
+    resultClear.className = "resultClear cleared";
+  } else {
+    resultClear.textContent = "ざんねん… あと " + (target - score) + "てんでクリア!";
+    resultClear.className = "resultClear";
+  }
   document.getElementById("resultRank").textContent = rank;
   document.getElementById("resultScore").textContent = score;
   document.getElementById("resultTyped").textContent = typedCount;
@@ -469,3 +501,16 @@ document.addEventListener("keydown", function (event) {
 
 buildKeyboard();
 showBestScores();
+
+// ===== クリア判定:もくひょうスコアに初めて届いたら、お祝いする =====
+function checkClear() {
+  if (alreadyCleared) return;
+  if (score >= LEVELS[currentLevelKey].clearScore) {
+    alreadyCleared = true;
+    showPopup("🎉 クリア! もくひょうたっせい!", "#81e07a");
+    playSound(660, 0.15);
+    setTimeout(function () { playSound(880, 0.15); }, 150);
+    setTimeout(function () { playSound(1320, 0.3); }, 300);
+    spawnParticles(20);
+  }
+}

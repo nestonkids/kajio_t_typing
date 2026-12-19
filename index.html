@@ -13,7 +13,7 @@
     <section id="startScreen" class="screen">
       <h1>ローマ字<br>タイピング</h1>
       <p class="lead">むずかしさを えらんでね</p>
-      <p class="howto">ひらがなの ことばを ローマ字で うとう!<br>きいろい キーを おすと いいよ。</p>
+      <p class="howto">ひらがなの ことばを ローマ字で うとう!<br>きいろい キーを おすと いいよ。<br>まちがえると じかんが へるよ!</p>
       <div class="levelButtons">
         <button class="levelButton" data-level="easy">かんたん<small>みじかい ことば / じかん たっぷり</small></button>
         <button class="levelButton" data-level="normal">ふつう<small>ふつうの ながさ</small></button>
@@ -27,6 +27,7 @@
       <div class="status">
         <div>スコア <b id="scoreText">0</b></div>
         <div>コンボ <b id="comboText">0</b></div>
+        <div>もくひょう <b id="goalText">0</b></div>
         <div>のこり <b id="timeText">60</b>びょう</div>
       </div>
       <div class="wordTimerBox"><div id="wordTimerBar"></div></div>
@@ -43,6 +44,7 @@
     <!-- けっか画面 -->
     <section id="resultScreen" class="screen hidden">
       <h2>けっか</h2>
+      <div class="resultClear" id="resultClear"></div>
       <div class="resultRank" id="resultRank"></div>
       <p>スコア <b id="resultScore"></b></p>
       <p>うてた もじ <b id="resultTyped"></b> / ミス <b id="resultMiss"></b></p>

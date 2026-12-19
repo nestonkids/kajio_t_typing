@@ -153,3 +153,27 @@ body.fever #wordJapanese { color: #ffd84d; }
 /* ラスト10びょうは時間の数字がドキドキ */
 body.lastSpurt #timeText { color: #ff6b6b; animation: pulse 0.5s infinite; display: inline-block; }
 @keyframes pulse { 50% { transform: scale(1.4); } }
+
+/* ===== モバイル・タブレット:下のキーボードを大きくする ===== */
+@media (pointer: coarse), (max-width: 700px) {
+  #keyboard { gap: 8px; padding-bottom: 10px; }
+  .keyRow { gap: 5px; }
+  .key {
+    max-width: none;
+    min-height: clamp(56px, 9dvh, 84px);
+    font-size: clamp(24px, 6vw, 36px);
+    border-radius: 10px;
+  }
+  /* 2段目・3段目は少しだけ内側に寄せて、キーボードらしく見せる */
+  .keyRow:nth-child(2) { padding: 0 3%; }
+  .keyRow:nth-child(3) { padding: 0 8%; }
+}
+/* よこむきで高さがせまいときも、押しやすい大きさをたもつ */
+@media (pointer: coarse) and (max-height: 480px) {
+  .key { min-height: 44px; font-size: 20px; }
+  #keyboard { gap: 4px; }
+}
+
+/* ===== クリア表示 ===== */
+.resultClear { font-size: 24px; font-weight: bold; color: #b9c6e6; }
+.resultClear.cleared { font-size: 34px; color: #81e07a; animation: pulse 0.8s infinite; }
